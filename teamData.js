@@ -60,9 +60,9 @@ export const currentStudentsInCharge = [
   {
     id: "student-ajay",
     name: "Ajay Singh Tomar",
-    role: "Student In-Charge",
+    role: "Technical Secretary (Student In-Charge)",
     department: "Information Technology (IT A)",
-    tag: "CURRENT STUDENT IN-CHARGE",
+    tag: "CURRENT SECRETARY",
     badge: "ACTIVE OFFICE BEARER",
     status: "Active",
     image: "/team/jani.png",
@@ -70,9 +70,9 @@ export const currentStudentsInCharge = [
   {
     id: "student-simran",
     name: "Simran",
-    role: "Student In-Charge",
+    role: "Technical Secretary (Student In-Charge)",
     department: "Information Technology (IT B)",
-    tag: "CURRENT STUDENT IN-CHARGE",
+    tag: "CURRENT SECRETARY",
     badge: "ACTIVE OFFICE BEARER",
     status: "Active",
     image: "/team/jani.png",

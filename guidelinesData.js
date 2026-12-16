@@ -94,7 +94,7 @@ export const massParticipationFormulas = {
 
 export const disputeHierarchy = [
   { level: 1, role: "Technical Aakriti Event Heads", scope: "First point of contact for round-specific questions, venue logistics, and rule clarification." },
-  { level: 2, role: "Technical Secretaries (Sneha & Shashank Tiwari)", scope: "Review of event proceedings, scoring discrepancy reports, and official branch appeals." },
+  { level: 2, role: "Technical Secretaries (Ajay Singh Tomar & Simran)", scope: "Review of event proceedings, scoring discrepancy reports, and official branch appeals." },
   { level: 3, role: "Techboard Dispute Committee", scope: "Independent committee for unresolved inter-branch disputes, tie-breakers, and malpractice investigations." },
   { level: 4, role: "Faculty In-Charge (AIT Technical Board)", scope: "Dr. P.B. Karandikar, Dr. Ashwini Sapkal, Dr. R.B. Gurav, Prof. P.R. Sonwane, Dr. Ganesh Munde." },
   { level: 5, role: "Joint Director, AIT Pune", scope: "Institutional review of high-level disciplinary matters and policy enforcement." },
@@ -395,8 +395,8 @@ export const committeeSignOff = {
     { name: "Mechanical + ARE", representative: "Branch Head & Technical Captains" },
   ],
   technicalSecretaries: [
-    { name: "Sneha", role: "Technical Secretary, AIT Technical Board" },
-    { name: "Shashank Tiwari", role: "Technical Secretary, AIT Technical Board" },
+    { name: "Ajay Singh Tomar", role: "Technical Secretary, AIT Technical Board (IT A)" },
+    { name: "Simran", role: "Technical Secretary, AIT Technical Board (IT B)" },
   ],
   facultyInCharge: [
     { name: "Dr. P.B. Karandikar", role: "Faculty In-Charge, Technical Board" },
