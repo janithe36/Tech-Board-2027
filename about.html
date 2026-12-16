@@ -50,32 +50,30 @@
   </div>
 
   <!-- Background Canvas -->
-  <canvas id="bg-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1;"></canvas>
+  <canvas id="bg-canvas"></canvas>
 
-  <!-- Fixed Navigation Header -->
-  <header class="site-header about-site-header">
+  <!-- Top Navigation Header -->
+  <header class="site-header">
     <div class="header-left">
-      <a href="/" class="header-logo-link" aria-label="AIT Technical Board Home">
-        <img src="/techboard-logo.png" alt="AIT Technical Board Logo" class="brand-logo-img" />
-        <span class="brand-text">TECH BOARD</span>
+      <a href="/" class="nav-logo-link" title="Return to Home">
+        <img src="/techboard-logo.png" alt="AIT Technical Board" class="site-logo" />
       </a>
-    </div>
-
-    <div class="header-right">
-      <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="menu-label">MENU</span>
-        <div class="hamburger-icon">
-          <span class="line line-1"></span>
-          <span class="line line-2"></span>
-        </div>
-      </button>
     </div>
   </header>
 
-  <!-- Fullscreen Navigation Menu Overlay -->
-  <nav class="fullscreen-menu" id="fullscreen-menu" aria-label="Main Navigation">
+  <!-- Top-Level Fixed Circular Glass Hamburger / Cross Toggle Button -->
+  <button class="menu" id="menu-btn" type="button" aria-label="Toggle navigation menu">
+    <div class="hamburger-icon" id="hamburger-icon">
+      <span class="ham-line line-top"></span>
+      <span class="ham-line line-mid"></span>
+      <span class="ham-line line-bot"></span>
+    </div>
+  </button>
+
+  <!-- Fullscreen WeAreCasey Style Interactive Menu Overlay -->
+  <nav class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true">
     <div class="menu-bg"></div>
-    <div class="menu-wrapper">
+    <div class="menu-container">
       <div class="menu-items-list">
         <a class="menu-item" href="/" data-target="home">
           <span class="item-index">01</span>
@@ -84,10 +82,10 @@
         </a>
         <a class="menu-item active" href="/about" data-target="about">
           <span class="item-index">02</span>
-          <span class="item-label">About</span>
+          <span class="item-label">About Us</span>
           <span class="item-divider"></span>
         </a>
-        <a class="menu-item" href="/solutions" data-target="solutions">
+        <a class="menu-item menu-highlight" href="/solutions" data-target="solutions">
           <span class="item-index">03</span>
           <span class="item-label">SOLUTIONS 2K27</span>
           <span class="item-divider"></span>

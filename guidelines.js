@@ -150,7 +150,7 @@ function initPreloader() {
 
   const interval = setInterval(() => {
     progress = Math.min(100, progress + 12);
-    spiderFill.style.height = `${progress}%`;
+    spiderFill.style.clipPath = `inset(${100 - progress}% 0 0 0)`;
     counter.textContent = `${progress}%`;
 
     if (progress >= 100) {
@@ -174,42 +174,45 @@ function initFullscreenMenu() {
   if (!menuBtn || !fullscreenMenu) return;
 
   const menuAnimItems = Array.from(menuItems).map((link) => {
-    const indexSpan = link.querySelector(".item-index");
-    const labelSpan = link.querySelector(".item-label");
-    const dividerSpan = link.querySelector(".item-divider");
+    const indexEl = link.querySelector(".item-index");
+    const labelEl = link.querySelector(".item-label");
+    const dividerEl = link.querySelector(".item-divider");
 
-    let indexWord = null;
-    if (indexSpan) {
-      const idxText = indexSpan.textContent.trim();
-      indexSpan.innerHTML = `<span class="word-mask"><span class="anim-word">${idxText}</span></span>`;
-      indexWord = indexSpan.querySelector(".anim-word");
+    const indexText = (indexEl ? indexEl.textContent : "").trim();
+    const labelText = (labelEl ? labelEl.textContent : "").trim();
+
+    if (indexEl) {
+      indexEl.innerHTML = `<span class="item-index-inner" style="display:inline-block; overflow:hidden;"><span class="index-word" style="display:inline-block;">${indexText}</span></span>`;
+    }
+    const indexWord = indexEl ? indexEl.querySelector(".index-word") : null;
+
+    const firstCharStr = labelText.charAt(0);
+    const trailingCharsStr = labelText.slice(1);
+
+    const firstCharBox = document.createElement("span");
+    firstCharBox.className = "item-first-char-box";
+    firstCharBox.innerHTML = `<span class="item-first-char" style="display:inline-block;">${firstCharStr}</span>`;
+
+    const trailingCharBox = document.createElement("span");
+    trailingCharBox.className = "item-body";
+
+    const trailingChars = [];
+    for (let c of trailingCharsStr) {
+      const charSpan = document.createElement("span");
+      charSpan.className = "item-char-box";
+      charSpan.innerHTML = `<span class="item-char" style="display:inline-block;">${c === " " ? "&nbsp;" : c}</span>`;
+      trailingCharBox.appendChild(charSpan);
+      trailingChars.push(charSpan.querySelector(".item-char"));
     }
 
-    let firstChar = null;
-    let trailingChars = [];
-    let trailingCharBox = null;
-
-    if (labelSpan) {
-      const fullText = labelSpan.textContent.trim();
-      const first = fullText.charAt(0);
-      const rest = fullText.slice(1);
-
-      labelSpan.innerHTML = `
-        <span class="first-char-box"><span class="first-char">${first}</span></span>
-        <span class="trailing-char-box">
-          ${rest
-            .split("")
-            .map((char) => `<span class="char-span">${char}</span>`)
-            .join("")}
-        </span>
-      `;
-
-      firstChar = labelSpan.querySelector(".first-char");
-      trailingCharBox = labelSpan.querySelector(".trailing-char-box");
-      trailingChars = Array.from(labelSpan.querySelectorAll(".char-span"));
+    if (labelEl) {
+      labelEl.innerHTML = "";
+      labelEl.appendChild(firstCharBox);
+      labelEl.appendChild(trailingCharBox);
     }
 
-    // Hide characters off-screen initially so they never leak into the page
+    const firstChar = firstCharBox.querySelector(".item-first-char");
+
     if (indexWord && firstChar) {
       gsap.set([indexWord, firstChar], { yPercent: 100 });
     }
@@ -219,8 +222,8 @@ function initFullscreenMenu() {
     if (trailingCharBox) {
       gsap.set(trailingCharBox, { width: 0 });
     }
-    if (dividerSpan) {
-      gsap.set(dividerSpan, { scaleY: 0 });
+    if (dividerEl) {
+      gsap.set(dividerEl, { scaleY: 0 });
     }
 
     return {
@@ -229,7 +232,7 @@ function initFullscreenMenu() {
       firstChar,
       trailingChars,
       trailingCharBox,
-      divider: dividerSpan,
+      divider: dividerEl,
     };
   });
 
@@ -300,8 +303,17 @@ function initFullscreenMenu() {
   });
 
   menuItems.forEach((link) => {
-    link.addEventListener("click", () => {
-      if (isMenuOpen) toggleMenu();
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (
+        (href === "/guidelines" || href === "/guidelines/" || href === "/guidelines.html") &&
+        (window.location.pathname === "/guidelines" || window.location.pathname === "/guidelines/" || window.location.pathname.endsWith("guidelines.html"))
+      ) {
+        e.preventDefault();
+        if (isMenuOpen) toggleMenu();
+      } else if (isMenuOpen) {
+        toggleMenu();
+      }
     });
   });
 
