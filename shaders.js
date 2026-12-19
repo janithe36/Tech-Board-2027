@@ -1,3 +1,5 @@
+import "./headerScroll.js";
+
 const vertexShader = `
   varying vec2 vUv;
   

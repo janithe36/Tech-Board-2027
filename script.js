@@ -1315,11 +1315,6 @@ function init() {
       }
 
       mesh.visible = true;
-      if (!isMobile) {
-        if (mesh.userData.video && mesh.userData.video.paused) {
-          mesh.userData.video.play().catch(() => {});
-        }
-      }
       updateCardCurvature(mesh, t.curvatureK);
       mesh.position.set(t.x + cardShiftX, t.y + cardShiftY, t.z);
       mesh.rotation.set(t.rotX + cardTiltX, t.rotY + cardTiltY, t.rotZ);
@@ -1441,7 +1436,7 @@ function init() {
   const domainsScrollTrigger = ScrollTrigger.create({
     trigger: "#domains-scroll-section",
     start: "top top",
-    end: isMobile ? "+=1000" : "+=1600",
+    end: isMobile ? "+=1350" : "+=2100",
     pin: true,
     scrub: isMobile ? 0.15 : 0.3,
     onToggle: (self) => {
@@ -1449,8 +1444,8 @@ function init() {
       
     },
     onUpdate: (self) => {
-      // Map self.progress (0.0 -> 1.0) across the 3 domains with wide gap
-      const orbitT = -DOMAIN_CARD_GAP + self.progress * (DOMAIN_CARD_GAP * 3.0);
+      // Complete full orbit: each card (Software, Hardware, Esports) enters, centers, and fully exits top-right
+      const orbitT = -DOMAIN_CARD_GAP + self.progress * (DOMAIN_CARD_GAP * 4.0);
       domainState.progress = orbitT;
       const activeIdx = orbitT < DOMAIN_CARD_GAP * 0.5 ? 0 : (orbitT < DOMAIN_CARD_GAP * 1.5 ? 1 : 2);
       setActiveDomainPill(activeIdx);
@@ -2874,18 +2869,17 @@ function init() {
   const footerLine2 = document.getElementById("footer-tagline-line2");
   const footerCharImg = document.querySelector(".footer-character-img");
 
-  // Smoothly hide global fixed header logo & mobile menu button when entering footer and restore when leaving
+  // Smoothly hide mobile menu button when entering footer and restore when leaving
+  // (Header logo visibility is managed globally by headerScroll.js)
   ScrollTrigger.create({
     trigger: "#site-footer",
     start: "top 75%",
     onEnter: () => {
-      gsap.to("#logo-anchor", { opacity: 0, y: -20, pointerEvents: "none", duration: 0.35, ease: "power2.out" });
       if (window.innerWidth < 900) {
         gsap.to(".menu", { opacity: 0, y: -20, pointerEvents: "none", duration: 0.35, ease: "power2.out" });
       }
     },
     onLeaveBack: () => {
-      gsap.to("#logo-anchor", { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.35, ease: "power2.out" });
       if (window.innerWidth < 900) {
         gsap.to(".menu", { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.35, ease: "power2.out" });
       }
