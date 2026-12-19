@@ -180,7 +180,7 @@ function initPreloader() {
 }
 
 // =============================================================
-// 3. FULLSCREEN WEARECASEY INTERACTIVE MENU OVERLAY
+// 3. FULLSCREEN INTERACTIVE MENU OVERLAY
 // =============================================================
 function initFullscreenMenu() {
   const fullscreenMenu = document.getElementById("fullscreen-menu");

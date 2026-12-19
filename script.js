@@ -358,7 +358,7 @@ function init() {
     const rZ = isMobile ? 2.6 : radiusZ;
     const x = Math.sin(p) * rX;
     const z = Math.cos(p) * rZ;
-    // On mobile, position ribbon so cards loop cleanly underneath the Innov8 logo and stay clear of both the logo and the bottom edge
+    // On mobile, position ribbon so cards loop cleanly underneath the Tech Board logo and stay clear of both the logo and the bottom edge
     const yOffset = isMobile ? -2.4 : -3.4;
     const ySpread = isMobile ? 0.98 : 1.05;
     const y = -Math.cos(p) * 1.40 + (p + 0.5 * Math.PI) * ySpread + yOffset;
@@ -662,7 +662,7 @@ function init() {
     0.86
   );
 
-  // Innov8 logo glides smoothly back up to top-center in the header (0.86 -> 0.98)
+  // Tech Board logo glides smoothly back up to top-center in the header (0.86 -> 0.98)
   masterTl.to(
     floatingLogo,
     {
@@ -723,7 +723,7 @@ function init() {
   });
 
   // -------------------------------------------------------------
-  // 6. ABOUT SECTION: ZENTRY SPOTLIGHT & HANGING CHARACTERS
+  // 6. ABOUT SECTION: INTERACTIVE SPOTLIGHT & HANGING CHARACTERS
   // -------------------------------------------------------------
   const hangingWrapper = document.getElementById("hanging-characters-wrapper");
   const hangerLeft = document.getElementById("hanger-left");
@@ -870,9 +870,9 @@ function init() {
     );
   }
 
-  // ZENTRY INTERACTIVE SPOTLIGHT PHOTO HOVER & REAL-PHONE AUTO-REVEAL
+  // INTERACTIVE SPOTLIGHT PHOTO HOVER & REAL-PHONE AUTO-REVEAL
   // =============================================================
-  // ZENTRY INTERACTIVE SPOTLIGHT PHOTO HOVER & AUTO-REVEAL
+  // INTERACTIVE SPOTLIGHT PHOTO HOVER & AUTO-REVEAL
   // =============================================================
   const isDesktop = () => window.innerWidth >= 900 && window.matchMedia("(hover: hover)").matches;
 
@@ -1042,7 +1042,7 @@ function init() {
   document.addEventListener("pointerdown", handleOutsideTap);
   document.addEventListener("touchstart", handleOutsideTap, { passive: true });
 
-  // ZENTRY 3D LEFT-BEVEL ENTRANCE ANIMATION
+  // 3D LEFT-BEVEL ENTRANCE ANIMATION
   const headline = document.querySelector(".headline");
   const headlineLines = document.querySelectorAll(".headline .line");
 
@@ -1141,7 +1141,7 @@ function init() {
   let domainsScene = null;
   let domainsCamera = null;
   const domainMeshes = [];
-  const domainVideoElements = [];
+  const domainTextures = [];
 
   const isMobileViewport = isMobile;
 
@@ -1164,15 +1164,18 @@ function init() {
     );
     domainsCamera.position.set(0, 0, 14);
 
-    // Large curved screen geometry matching the 16:9 1920x1080 videos
+    // Large curved screen geometry matching the 16:9 domain showcase frames
     const domainCardWidth = 8.6;
     const domainCardHeight = 4.84;
 
-    const domainVideos = ["/videos/1.mp4", "/videos/2.mp4", "/videos/3.mp4"];
+    const domainImages = [
+      "/domains/software.jpg",
+      "/domains/hardware.jpg",
+      "/domains/esports.jpg",
+    ];
     const segments = isMobile ? 16 : 32;
 
     for (let i = 0; i < 3; i++) {
-      // Create independent plane geometry for dynamic curvature morphing
       const geom = new THREE.PlaneGeometry(domainCardWidth, domainCardHeight, segments, 1);
       const baseX = [];
       for (let j = 0; j < geom.attributes.position.count; j++) {
@@ -1180,58 +1183,25 @@ function init() {
       }
       geom.userData = { baseX };
 
-      // HTML5 video element for seamless continuous looping playback
-      const video = document.createElement("video");
-      video.src = domainVideos[i];
-      video.crossOrigin = "anonymous";
-      video.loop = true;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.setAttribute("playsinline", "");
-      video.setAttribute("webkit-playsinline", "");
-      video.setAttribute("muted", "");
-      video.preload = "metadata";
-      video.autoplay = true;
-
-      // Start looping playback immediately
-      video.play().catch(() => {});
-      domainVideoElements.push(video);
-
-      // THREE.VideoTexture with high-performance linear filtering and no mipmaps
-      const videoTexture = new THREE.VideoTexture(video);
-      videoTexture.colorSpace = THREE.SRGBColorSpace;
-      videoTexture.minFilter = THREE.LinearFilter;
-      videoTexture.magFilter = THREE.LinearFilter;
-      videoTexture.generateMipmaps = false;
+      const domainTexture = textureLoader.load(domainImages[i]);
+      domainTexture.colorSpace = THREE.SRGBColorSpace;
+      domainTexture.minFilter = THREE.LinearFilter;
+      domainTexture.magFilter = THREE.LinearFilter;
+      domainTexture.generateMipmaps = false;
+      domainTextures.push(domainTexture);
 
       const material = new THREE.MeshBasicMaterial({
-        map: videoTexture,
+        map: domainTexture,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.0,
       });
 
       const mesh = new THREE.Mesh(geom, material);
-      mesh.userData = { index: i, lastCurvature: null, video, videoTexture };
+      mesh.userData = { index: i, lastCurvature: null, texture: domainTexture };
       domainsScene.add(mesh);
       domainMeshes.push(mesh);
     }
-
-    // Ensure continuous playback on first user interaction if deferred by browser policy
-    const resumeDomainVideos = () => {
-      domainVideoElements.forEach((vid) => {
-        if (vid.paused) {
-          vid.play().catch(() => {});
-        }
-      });
-    };
-    window.addEventListener("click", resumeDomainVideos, { passive: true });
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        resumeDomainVideos();
-      }
-    });
   }
 
   // Dynamic mesh curvature deformation: Inward curl for entering frame, outward curl for exiting frame
@@ -1435,8 +1405,8 @@ function init() {
       const clickY = e.clientY || rect.top + rect.height / 2;
 
       try {
-        sessionStorage.setItem("innov8_selected_category", cat);
-        sessionStorage.setItem("innov8_transition_origin", JSON.stringify({ x: clickX, y: clickY }));
+        sessionStorage.setItem("techboard_selected_category", cat);
+        sessionStorage.setItem("techboard_transition_origin", JSON.stringify({ x: clickX, y: clickY }));
         sessionStorage.setItem("return_to_domains", "true");
       } catch (err) {}
 
@@ -1476,11 +1446,7 @@ function init() {
     scrub: isMobile ? 0.15 : 0.3,
     onToggle: (self) => {
       isDomainsVisible = self.isActive;
-      if (!self.isActive) {
-        domainVideoElements.forEach((vid) => {
-          if (!vid.paused) vid.pause();
-        });
-      }
+      
     },
     onUpdate: (self) => {
       // Map self.progress (0.0 -> 1.0) across the 3 domains with wide gap
@@ -1488,17 +1454,6 @@ function init() {
       domainState.progress = orbitT;
       const activeIdx = orbitT < DOMAIN_CARD_GAP * 0.5 ? 0 : (orbitT < DOMAIN_CARD_GAP * 1.5 ? 1 : 2);
       setActiveDomainPill(activeIdx);
-
-      // On mobile, play ONLY the active domain's video to save 67% of video decoding bandwidth
-      if (isMobile && domainVideoElements.length >= 3) {
-        domainVideoElements.forEach((vid, idx) => {
-          if (idx === activeIdx && isDomainsVisible) {
-            if (vid.paused) vid.play().catch(() => {});
-          } else {
-            if (!vid.paused) vid.pause();
-          }
-        });
-      }
     },
   });
 
@@ -1575,25 +1530,25 @@ function init() {
     glimpsesCamera.position.set(0, 0, GLIMPSES_CONFIG.cameraZ);
 
     const glimpsesImages = [
-      "/deadlock-studios/public/spiral/spiral-1.jpg",
-      "/deadlock-studios/public/spiral/spiral-2.jpg",
-      "/deadlock-studios/public/spiral/spiral-3.jpg",
-      "/deadlock-studios/public/spiral/spiral-4.jpg",
-      "/deadlock-studios/public/spiral/spiral-5.jpg",
-      "/deadlock-studios/public/spiral/spiral-6.jpg",
-      "/deadlock-studios/public/spiral/spiral-7.jpg",
-      "/deadlock-studios/public/spiral/spiral-8.jpg",
-      "/deadlock-studios/public/spiral/spiral-9.jpg",
-      "/deadlock-studios/public/spiral/spiral-10.jpg",
-      "/deadlock-studios/public/spiral/spiral-11.jpg",
-      "/deadlock-studios/public/spiral/spiral-12.jpg",
-      "/deadlock-studios/public/spiral/spiral-13.jpg",
-      "/deadlock-studios/public/spiral/spiral-14.jpg",
-      "/deadlock-studios/public/spiral/spiral-15.jpg",
-      "/deadlock-studios/public/spiral/spiral-16.jpg",
-      "/deadlock-studios/public/spiral/spiral-17.jpg",
-      "/deadlock-studios/public/spiral/spiral-18.jpg",
-      "/deadlock-studios/public/spiral/spiral-19.jpg",
+      "/glimpses/glimpse-01.jpg",
+      "/glimpses/glimpse-02.jpg",
+      "/glimpses/glimpse-03.jpg",
+      "/glimpses/glimpse-04.jpg",
+      "/glimpses/glimpse-05.jpg",
+      "/glimpses/glimpse-06.jpg",
+      "/glimpses/glimpse-07.jpg",
+      "/glimpses/glimpse-08.jpg",
+      "/glimpses/glimpse-09.jpg",
+      "/glimpses/glimpse-10.jpg",
+      "/glimpses/glimpse-11.jpg",
+      "/glimpses/glimpse-12.jpg",
+      "/glimpses/glimpse-13.jpg",
+      "/glimpses/glimpse-14.jpg",
+      "/glimpses/glimpse-15.jpg",
+      "/glimpses/glimpse-16.jpg",
+      "/glimpses/glimpse-17.jpg",
+      "/glimpses/glimpse-18.jpg",
+      "/glimpses/glimpse-19.jpg",
     ];
 
     const maxAnisotropy = isMobile
@@ -2254,36 +2209,10 @@ function init() {
         );
       });
 
-      // Desktop Video Sound Toggle and Auto-Pause / Auto-Mute Management
-      const desktopVideo = document.getElementById("aftermovie-desktop-video");
-      const soundBtn = document.getElementById("aftermovie-sound-btn");
+      // YouTube iframe Auto-Pause Management (Desktop & Mobile)
       const ytIframe = document.getElementById("aftermovie-yt-iframe");
 
-      function updateSoundBtnUI(isMuted) {
-        if (!soundBtn) return;
-        const iconMuted = soundBtn.querySelector(".sound-icon-muted");
-        const iconUnmuted = soundBtn.querySelector(".sound-icon-unmuted");
-        const soundLabel = soundBtn.querySelector(".sound-label");
-        if (isMuted) {
-          if (iconMuted) iconMuted.style.display = "block";
-          if (iconUnmuted) iconUnmuted.style.display = "none";
-          if (soundLabel) soundLabel.textContent = "UNMUTE";
-        } else {
-          if (iconMuted) iconMuted.style.display = "none";
-          if (iconUnmuted) iconUnmuted.style.display = "block";
-          if (soundLabel) soundLabel.textContent = "MUTE";
-        }
-      }
-
       function stopAftermovieAudioAndVideo() {
-        // 1. Immediately pause desktop video and reset audio to muted
-        if (desktopVideo) {
-          desktopVideo.pause();
-          desktopVideo.muted = true;
-        }
-        updateSoundBtnUI(true);
-
-        // 2. Pause YouTube iframe (mobile view) via postMessage
         if (ytIframe && ytIframe.contentWindow) {
           try {
             ytIframe.contentWindow.postMessage(
@@ -2294,30 +2223,8 @@ function init() {
         }
       }
 
-      if (isMobile && desktopVideo) {
-        desktopVideo.pause();
-      }
-
       function startAftermovieVideo() {
-        if (!isMobile && desktopVideo) {
-          if (!desktopVideo.src && desktopVideo.dataset.src) {
-            desktopVideo.src = desktopVideo.dataset.src;
-          }
-          if (desktopVideo.paused) {
-            desktopVideo.play().catch(() => {});
-          }
-        }
-      }
-
-      if (desktopVideo && soundBtn) {
-        soundBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          desktopVideo.muted = !desktopVideo.muted;
-          updateSoundBtnUI(desktopVideo.muted);
-          if (!desktopVideo.muted) {
-            desktopVideo.play().catch(() => {});
-          }
-        });
+        // Official AIT Pune YouTube embed starts on user interaction
       }
 
       // ScrollTrigger: Automatically stops/pauses when scrolling away UP or DOWN past aftermovie
@@ -2883,7 +2790,7 @@ function init() {
       try {
         sessionStorage.setItem("return_to_domains", "true");
         sessionStorage.setItem(
-          "innov8_transition_origin",
+          "techboard_transition_origin",
           JSON.stringify({ x: clickX, y: clickY })
         );
       } catch (err) {
@@ -2895,7 +2802,7 @@ function init() {
   });
 
   // -------------------------------------------------------------
-  // 13. SECTION 6: INNOV8 FOOTER KINETIC TYPOGRAPHY & ENTRANCE
+  // 13. SECTION 6: AIT TECHNICAL BOARD FOOTER KINETIC TYPOGRAPHY & ENTRANCE
   // -------------------------------------------------------------
   const footerLinks = document.querySelectorAll(".footer-link-pill");
   footerLinks.forEach((link) => {
@@ -3095,7 +3002,7 @@ function init() {
   window.addEventListener("popstate", handleReturnToDomains);
 
   // -------------------------------------------------------------
-  // 15. FULLSCREEN WEARECASEY INTERACTIVE MENU OVERLAY
+  // 15. FULLSCREEN INTERACTIVE MENU OVERLAY
   // -------------------------------------------------------------
   const fullscreenMenu = document.getElementById("fullscreen-menu");
   const menuBg = document.querySelector(".menu-bg");

@@ -106,7 +106,7 @@ const EVENTS_DATA = [
     ],
   },
   {
-    id: "ju-hackathon",
+    id: "ait-hackathon",
     title: "TECH AAKRITI HACKATHON",
     subtitle: "24-HOUR THEME-BASED ON-CAMPUS HACKATHON",
     category: "software",
@@ -540,12 +540,12 @@ function initEventsPage() {
   try {
     const urlParams = new URLSearchParams(window.location.search);
     const catParam = urlParams.get("category");
-    const storedCat = sessionStorage.getItem("innov8_selected_category");
+    const storedCat = sessionStorage.getItem("techboard_selected_category");
     const initialCat = (catParam || storedCat || "all").toLowerCase();
     if (["all", "software", "hardware", "esports"].includes(initialCat)) {
       currentCategory = initialCat;
     }
-    sessionStorage.removeItem("innov8_selected_category");
+    sessionStorage.removeItem("techboard_selected_category");
   } catch (err) {
     console.warn("Category param init warning:", err);
   }
@@ -589,14 +589,14 @@ function initPageEntranceTransition() {
   let originY = window.innerHeight / 2;
 
   try {
-    const stored = sessionStorage.getItem("innov8_transition_origin");
+    const stored = sessionStorage.getItem("techboard_transition_origin");
     if (stored) {
       const parsed = JSON.parse(stored);
       if (parsed && parsed.x !== undefined && parsed.y !== undefined) {
         originX = parsed.x;
         originY = parsed.y;
       }
-      sessionStorage.removeItem("innov8_transition_origin");
+      sessionStorage.removeItem("techboard_transition_origin");
     }
   } catch (err) {
     // fallback
@@ -1041,11 +1041,11 @@ function openModalWithCircleMorph(event, originPoint) {
 
   const categoryKey = (event.category || "").toLowerCase();
   const regLinks = {
-    software: "https://rzp.io/rzp/softwareju",
-    hardware: "https://rzp.io/rzp/hardwareju",
-    esports: "https://rzp.io/rzp/esportsju",
+    software: "https://unstop.com/college-fests/solutions-2k27-army-institute-of-technology-pune-542997",
+    hardware: "https://unstop.com/college-fests/solutions-2k27-army-institute-of-technology-pune-542997",
+    esports: "https://unstop.com/college-fests/solutions-2k27-army-institute-of-technology-pune-542997",
   };
-  const regUrl = event.registrationUrl || regLinks[categoryKey] || "https://rzp.io/rzp/softwareju";
+  const regUrl = event.registrationUrl || regLinks[categoryKey] || "https://unstop.com/college-fests/solutions-2k27-army-institute-of-technology-pune-542997";
 
   body.innerHTML = `
     <!-- Top Row: Square Poster on Left, Big Name on Right -->
@@ -1225,7 +1225,7 @@ function animatePageEntrance() {
   });
 
   // =============================================================
-  // 7. FULLSCREEN WEARECASEY INTERACTIVE MENU OVERLAY
+  // 7. FULLSCREEN INTERACTIVE MENU OVERLAY
   // =============================================================
   const fullscreenMenu = document.getElementById("fullscreen-menu");
   const menuBg = document.querySelector(".menu-bg");

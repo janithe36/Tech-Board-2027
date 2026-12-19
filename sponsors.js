@@ -1,7 +1,7 @@
 import { initFooterAnimations } from "./footerAnimation.js";
 // =============================================================
 // TECH AAKRITI 2027 — SPONSORS PAGE LOGIC
-// Minimalist Editorial Grid: Logos + Names Only, Full WeAreCasey Menu, GSAP Entrance
+// Minimalist Editorial Grid: Logos + Names Only, Full Menu, GSAP Entrance
 // =============================================================
 
 import "./cursor.js";
@@ -169,7 +169,7 @@ function initPreloader() {
 }
 
 // =============================================================
-// 3. FULLSCREEN WEARECASEY NAVIGATION MENU (IDENTICAL TO TEAM & HOME)
+// 3. FULLSCREEN NAVIGATION MENU (IDENTICAL TO TEAM & HOME)
 // =============================================================
 function initFullscreenMenu() {
   const fullscreenMenu = document.getElementById("fullscreen-menu");

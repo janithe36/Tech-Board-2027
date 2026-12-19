@@ -197,7 +197,7 @@ function initPreloader() {
 }
 
 // =============================================================
-// 3. FULLSCREEN WEARECASEY NAVIGATION MENU
+// 3. FULLSCREEN NAVIGATION MENU
 // =============================================================
 function initFullscreenMenu() {
   const fullscreenMenu = document.getElementById("fullscreen-menu");

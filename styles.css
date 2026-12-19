@@ -92,7 +92,7 @@ body.is-loading {
 }
 
 /* =============================================================
-   CUSTOM MINIMAL SCROLLBAR (JU INNOV8 Dark & Crimson Aesthetic)
+   CUSTOM MINIMAL SCROLLBAR (AIT Technical Board Dark & Crimson Aesthetic)
    ============================================================= */
 ::-webkit-scrollbar {
   width: 5px;
@@ -648,7 +648,7 @@ p {
 }
 
 /* =============================================================
-   ABOUT SECTION: ZENTRY SPOTLIGHT & HANGING CHARACTERS
+   ABOUT SECTION: INTERACTIVE SPOTLIGHT & HANGING CHARACTERS
    ============================================================= */
 .about-section {
   position: relative;
@@ -1754,7 +1754,14 @@ p {
 }
 
 .aftermovie-yt-iframe {
-  display: none !important;
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  z-index: 10;
+  pointer-events: auto;
 }
 
 @media (max-width: 900px) {
@@ -1896,7 +1903,7 @@ p {
 }
 
 /* =============================================================
-   SECTION 6: INNOV8 FOOTER
+   SECTION 6: AIT TECHNICAL BOARD FOOTER
    ============================================================= */
 .site-footer {
   position: relative;
@@ -1946,7 +1953,7 @@ p {
   filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px rgba(217, 20, 36, 0.12));
 }
 
-/* In-Footer Top Crown Notch Innov8 Logo */
+/* In-Footer Top Crown Notch Tech Board Logo */
 .footer-notch-logo-container {
   position: absolute;
   top: clamp(0.75rem, 1.8vh, 1.35rem);
@@ -2422,7 +2429,7 @@ p {
 }
 
 /* =============================================================
-   FULLSCREEN WEARECASEY INTERACTIVE MENU OVERLAY
+   FULLSCREEN INTERACTIVE MENU OVERLAY
    ============================================================= */
 .fullscreen-menu {
   position: fixed;

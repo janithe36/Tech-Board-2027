@@ -36,7 +36,7 @@ AIT TECHNICAL BOARD (Apex Governing Body)
 
 | Route | Page | Purpose |
 | :--- | :--- | :--- |
-| `/` | `index.html` | Official Technical Board Hub: Hero kinetic typography, 3D Zentry typography, Major Events showcase (Solutions vs Tech Aakriti), Domain Selector, Glimpses, and Aftermovie |
+| `/` | `index.html` | Official Technical Board Hub: Hero kinetic typography, 3D kinetic typography, Major Events showcase (Solutions vs Tech Aakriti), Domain Selector, Glimpses, and Aftermovie |
 | `/solutions` | `solutions/index.html` | Dedicated SOLUTIONS 2K27 inter-college fest platform with searchable competition directory and Unstop links |
 | `/tech-aakriti` | `tech-aakriti/index.html` | Dedicated Tech Aakriti championship portal with branch rosters and complete embedded 21-event rulebook |
 | `/team` | `team/index.html` | Core Committee, Executive Leads, and Vertical Coordinators |

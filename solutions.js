@@ -170,7 +170,7 @@ function initPreloader() {
 }
 
 // =============================================================
-// 3. FULLSCREEN MENU (WEARECASEY ANIMATED REVEAL)
+// 3. FULLSCREEN MENU (ANIMATED REVEAL)
 // =============================================================
 function initFullscreenMenu() {
   const menuBtn = document.getElementById("menu-btn");
