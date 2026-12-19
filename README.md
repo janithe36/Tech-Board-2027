@@ -4,6 +4,8 @@
 
 Official web platform for the **AIT Technical Board**, the apex student governing body overseeing engineering innovation, technical activities, and competitive platforms at Army Institute of Technology (AIT), Pune.
 
+**Live Site:** [tech-aakriti-2027.vercel.app](https://tech-aakriti-2027.vercel.app)
+
 ---
 
 ## 🏛️ Organizational Architecture & Hierarchy
